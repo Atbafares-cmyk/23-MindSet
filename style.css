@@ -120,6 +120,10 @@ header.scrolled{
   letter-spacing:-.035em;margin:26px 0 0;max-width:14ch;
 }
 .hero h1 .em{color:var(--accent)}
+.hero-signature{
+  margin:18px 0 0;font-size:clamp(19px,2.4vw,25px);font-weight:600;
+  font-style:italic;letter-spacing:.01em;color:var(--accent-soft);
+}
 .hero p.lead{
   margin-top:30px;max-width:54ch;font-size:clamp(18px,2.2vw,21px);
   color:var(--ink-soft);line-height:1.6;
