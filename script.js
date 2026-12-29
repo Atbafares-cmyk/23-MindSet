@@ -4,17 +4,16 @@
 (function(){
   var KEY = '23ms-theme';
 
-  /* Thème : appliquer le choix mémorisé au plus tôt */
+  /* Thème : clair par défaut ; on applique le choix mémorisé s'il existe */
   try{
     var saved = localStorage.getItem(KEY);
-    if(saved){ document.documentElement.setAttribute('data-theme', saved); }
+    document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
   }catch(e){}
 
-  /* Bascule sombre / clair */
+  /* Bascule clair / sombre */
   window.toggleTheme = function(){
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    if(cur === 'dark'){ document.documentElement.removeAttribute('data-theme'); }
-    else { document.documentElement.setAttribute('data-theme','light'); }
+    document.documentElement.setAttribute('data-theme', cur);
     try{ localStorage.setItem(KEY, cur); }catch(e){}
   };
 
