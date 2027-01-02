@@ -66,3 +66,37 @@ document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new
       .catch(function(){status.textContent='Une erreur est survenue. Réessayez, ou écrivez-moi via LinkedIn.';});
   });
 })();
+
+/* Programmes : imprimer une seule fiche */
+document.querySelectorAll('[data-print]').forEach(function(b){
+  if(b===document.body)return;
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.prog').forEach(function(p){p.classList.toggle('to-print',p.id===b.getAttribute('data-print'));});
+    document.body.setAttribute('data-print','1');
+    window.print();
+  });
+});
+window.addEventListener('afterprint',function(){document.body.removeAttribute('data-print');});
+
+/* Apparition un par un : méthode, domaines, modalités */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  [['.timeline','.step'],['.domains-grid','.domain'],['.modalites','.modalite']].forEach(function(g){
+    document.querySelectorAll(g[0]).forEach(function(box){
+      var items=[].slice.call(box.querySelectorAll(g[1]));
+      if(items.length<2)return;
+      var row=items[0].offsetTop===items[1].offsetTop, shown=0;
+      box.classList.add('seq');
+      items.forEach(function(el,i){el.classList.add('seq-item');if(row)el.style.setProperty('--i',i);});
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting)return;
+          io.unobserve(e.target);
+          if(row){box.classList.add('go');items.forEach(function(el){el.classList.add('in');});}
+          else{e.target.classList.add('in');shown++;box.style.setProperty('--p',shown/items.length);}
+        });
+      },{threshold:0.25});
+      (row?[box]:items).forEach(function(t){io.observe(t);});
+    });
+  });
+})();
